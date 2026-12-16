@@ -1,0 +1,101 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiZW1pbGlhLmJvamtvQGdtYWlsLmNvbSIsImlhdCI6MTc5NzAxMjAwNiwiZXhwIjoxNzk3MDE1NjA2fQ.7nAGvmb3qFRNgL4d2y0wejPv7wNieKBWi9JQ8EFsR0c
+@users = http://localhost:3003
+@books = http://localhost:3001
+@orders = http://localhost:3002
+
+### Rejestracja (201)
+POST {{users}}/api/register
+Content-Type: application/json
+
+{ "email": "emilia.ojko@gmail.com", "password": "haslo123" }
+
+### Logowanie (200)
+POST {{users}}/api/login
+Content-Type: application/json
+
+{ "email": "emilia.bojko@gmail.com", "password": "haslo123" }
+
+### Złe hasło (401)
+POST {{users}}/api/login
+Content-Type: application/json
+
+{ "email": "emilia.bojko@gmail.com", "password": "haslo" }
+
+### Dodaj książkę (201)
+POST {{books}}/api/books
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "title": "Potpp", "author": "Henryk Sienkiewicz", "year": 1890 }
+
+### Dodaj książkę bez tokenu (401)
+POST {{books}}/api/books
+Content-Type: application/json
+
+{ "title": "Pan Tadeusz", "author": "Adam Mickiewicz", "year": 1834 }
+
+### Usuń książkę (204)
+DELETE {{books}}/api/books/3
+Authorization: Bearer {{token}}
+
+### Złóż zamówienie (201)
+POST {{orders}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "userId": 3, "bookId": 4, "quantity": 1 }
+
+### Zamówienie na nieistniejącą książkę (404)
+POST {{orders}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "userId": 2, "bookId": 1, "quantity": 1 }
+
+### Zamówienia użytkownika (200)
+GET {{orders}}/api/orders/2
+
+### Zmień ilość (200)
+PATCH {{orders}}/api/orders/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "quantity": 2 }
+
+### Usuń zamówienie (204)
+DELETE {{orders}}/api/orders/2
+Authorization: Bearer {{token}}
+
+### Zamówienie dla nieistniejącego użytkownika (404)
+POST {{orders}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "userId": 999, "bookId": 1, "quantity": 1 }
+
+### Zamówienie bez tokenu (401)
+POST {{orders}}/api/orders
+Content-Type: application/json
+
+{ "userId": 1, "bookId": 1, "quantity": 1 }
+
+### Zamówienie z brakującym polem (400)
+POST {{orders}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "userId": 1, "bookId": 1 }
+
+
+
+### Orders
+GET {{orders}}/api/orders/1
+
+### Pobierz użytkownika
+GET {{users}}/api/users/2
+
+### Lista książe
+GET {{books}}/api/books
+
+### Jedna książka
+GET {{books}}/api/books/1
